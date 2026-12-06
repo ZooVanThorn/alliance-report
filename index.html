@@ -225,7 +225,7 @@
   }
   const h=[...points.values()].filter(v=>E.numeric(v[key])).sort((a,b)=>a.date.localeCompare(b.date)),width=360,height=195,left=65,right=20,top=18,bottom=35;
   const values=h.map(v=>v[key]);if(!values.length)return `<div class="chartbox"><h3>${esc(label)}</h3><p>No captured values.</p></div>`;
-  const rawMax=Math.max(...values,target||0,1),step=Math.pow(10,Math.floor(Math.log10(rawMax)))/2,max=Math.ceil(rawMax/step)*step;
+  const rawMax=Math.max(...values,target||0,1),step=Math.pow(10,Math.floor(Math.log10(rawMax)))/2,max=key==='level'?Math.max(4,Math.ceil(rawMax/4)*4):Math.ceil(rawMax/step)*step;
   const first=Date.parse(h[0].date),last=Date.parse(h.at(-1).date),plotWidth=width-left-right;
   const x=i=>left+(h.length===1?.5:(Date.parse(h[i].date)-first)/Math.max(1,last-first))*plotWidth,y=v=>top+(1-v/max)*(height-top-bottom);
   const ticks=[0,.25,.5,.75,1].map(f=>{const value=max*f;return `<line x1="${left}" y1="${y(value)}" x2="${width-right}" y2="${y(value)}" stroke="#e1e8ef"/><text x="${left-8}" y="${y(value)+4}" text-anchor="end" fill="#52677c" font-size="11">${esc(key==='level'?fmt(value,Number.isInteger(value)?0:1):short(value))}</text>`}).join('');
