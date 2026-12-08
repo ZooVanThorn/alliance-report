@@ -27,13 +27,15 @@
 .rank-action.expel{color:#9c3540}.rank-action.expel>span{background:#fae7e9}
 
 .member-controls{display:flex;align-items:stretch;gap:18px;padding:4px 20px 18px;flex-wrap:wrap}.filter-group{flex:1 1 500px;min-width:0;margin:0;padding:0;border:0}.filter-group legend{font-size:.9rem;font-weight:700;margin-bottom:9px;padding:0}.filter-fields{display:flex;gap:10px;flex-wrap:wrap}.filter-fields label{display:flex;flex-direction:column;gap:5px;flex:1 1 150px;min-width:0}.filter-fields .search{flex:1 1 210px}.control-label{display:block;font-size:.78rem;font-weight:600;color:var(--muted)}.filter-fields input,.filter-fields select{width:100%;font-size:.875rem}.sort-group{flex:0 1 220px;border-left:1px solid var(--line);padding-left:18px;padding-top:2px}.sort-group label{display:flex;flex-direction:column;gap:9px}.sort-group .control-label{font-size:.9rem;font-weight:700;color:var(--ink)}.sort-group select{width:100%;font-size:.875rem;background-color:#edf4fa;border-color:#9db7cd}.sort-help{display:block;font-size:.75rem;color:var(--muted);margin-top:5px}@media(max-width:700px){.sort-group{flex:1 1 100%;border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.sort-group select{max-width:100%}}@media print{.member-controls{display:none!important}}
+
+.ranking-controls{padding-top:20px;align-items:end}.ranking-controls>label:not(.check){display:grid;gap:5px;font-size:.85rem;font-weight:600}.ranking-controls .check{margin-bottom:9px}.method-difference{background:#f0f6fc}.method-explanations{margin-bottom:0}.tabs{flex-wrap:wrap;row-gap:12px}#tab-ranking .table-wrap td{min-width:110px}#tab-ranking .table-wrap td:nth-child(3),#tab-ranking .table-wrap td:nth-child(4){min-width:185px}
 </style></head>
 <body>
 <header class="topbar"><a class="brand" href="#"><span class="brandmark">Z</span><span>[ZOO] <strong>Leadership</strong></span></a><span class="local-label">Public review · proposed targets</span><button id="print" class="quiet">Print briefing</button></header>
 <main>
  <div class="pagehead"><div><div class="eyebrow">ALLIANCE PERFORMANCE</div><h1>Leadership review</h1><p>See the progress. Understand the concern. Review the weighted contribution scores.</p></div><label class="period">Reporting snapshot<select id="snapshot"></select></label></div>
  <div id="coverage" class="coverage" role="status"></div>
- <nav class="tabs" aria-label="Report views"><button data-tab="report" class="active">Member report</button><button data-tab="compare">Weighted assessment</button><button data-tab="criteria">Targets</button><button data-tab="sources">Sources</button></nav>
+ <nav class="tabs" aria-label="Report views"><button data-tab="report" class="active">Member report</button><button data-tab="compare">Weighted assessment</button><button data-tab="ranking">Ranking comparison</button><button data-tab="criteria">Targets</button><button data-tab="sources">Sources</button></nav>
  <section id="tab-report">
   <div id="stats" class="stats"></div>
   <div class="report-grid"><section class="panel members"><div class="panelhead"><div><h2>Member evidence</h2><p>Open a player for statistics, trends and observation dates.</p></div></div>
@@ -42,6 +44,13 @@
   </section><aside class="sidebar"><section class="panel"><h2>What the ranks mean</h2><p>Verified joins within the last 14 days are labelled New Member and recommended R2. More than 14 recorded inactive days recommends Expel; estimated inactivity remains labelled in player details. Other incomplete assessments show ? Incomplete Data.</p><dl class="rankkey"><div><dt>R3</dt><dd>Exceptional contribution.<br>Threshold still undecided.</dd></div><div><dt>R2</dt><dd>Standard rank; entry rank for new members.</dd></div><div><dt>R1</dt><dd>Underperformance review pool. Removal is a separate decision.</dd></div></dl></section><section class="panel"><h2>Read the pattern</h2><p>Low but improving is different from repeatedly low. One unusual week deserves context.</p><p>Might and level progression are scored separately. Soldier losses and uneven capture timing can affect might comparisons.</p><button class="text-button" data-open-criteria>Review the expectations</button></section></aside></div>
  </section>
  <section id="tab-compare" hidden><div class="sectionintro"><h2>Weighted contribution and R3 shortlist</h2><p>These are scenario comparisons, not approved rank changes. Try the weights and cap below. Other targets are set in Targets.</p></div><section id="weight-controls" class="panel"><h2>Try different weights</h2><p>Weights decide how much each area matters. The defaults are Duel 35%, donations 35%, might progression 10%, and level progression 20%. Increase a weight to give that area more influence. Scores and the Top 20% group update immediately.</p><p>You do not have to make the numbers add up to 100: entering 7, 7, 2 and 4 gives the same balance as 35, 35, 10 and 20. A weight of zero leaves that area out. If information is missing, the score uses the available areas and adjusts their weights proportionally. An asterisk marks that score as provisional. A recorded zero still counts.</p><div class="weight-layout"><div class="weight-grid"><label>Duel weight<input form="criteria-form" name="wDuel" type="number" min="0" max="100" step="5"></label><label>Donation weight<input form="criteria-form" name="wDonation" type="number" min="0" max="100" step="5"></label><label>Might progression weight<input form="criteria-form" name="wMight" type="number" min="0" max="100" step="5"></label><label>Level progression weight<input form="criteria-form" name="wLevel" type="number" min="0" max="100" step="5"></label></div><aside id="weight-total" class="weight-total" role="status" aria-live="polite"></aside></div><div class="formgrid"><div class="fixed-baseline"><strong>Baseline score: 100 · fixed</strong><p>Meeting the targets earns 100. Adjust the targets or weights to explore expectations; this cutoff stays at 100.</p></div><label>Category score cap · % of target<input form="criteria-form" name="scoreCap" type="number" min="100" step="25"></label></div><button type="button" id="reset-weights" class="quiet">Restore default weights and cap</button><h3>What the score cap does</h3><p>Meeting a target earns 100 points in that area. Beating it can earn extra points, up to the cap. For Duel and donations, the default cap is 150: it stops one huge result from making up for everything else. Might and level progression are each capped at 100.</p><p>For example, donating 25,000 earns 100 donation points. Donating 37,500 or more earns 150 with the default cap. At the default 35% donation weight, those results add 35 or 52.5 points to the final score.</p><p>A cap of 100 gives no extra credit for beating a target. That can create many ties among strong players, making it harder to distinguish the Top 20%. A higher cap gives exceptional results more influence.</p><p>The final score combines the four areas using your chosen weights. A score of 100 meets the fixed overall baseline. Top 20% is a separate standing among eligible members; meeting the baseline alone does not earn that standing.</p></section><div id="comparison" class="comparison"></div><section class="panel r3"><div><h2>Explore an R3 shortlist</h2><p>Optional draft: meets the weighted baseline, ranks by weighted score. R4/R5 excluded. Provisional scores marked with an asterisk. Ties use player name then ID.</p></div><label class="check"><input type="checkbox" id="r3enabled"> Show draft shortlist</label><div id="shortlist"></div></section></section>
+ <section id="tab-ranking" hidden>
+ <div class="sectionintro"><h2>Compare ranking methods</h2><p>Both methods use the selected snapshot and the same configurable targets. These are draft recommendations for leadership review.</p></div>
+ <div class="comparison method-explanations"><section class="panel"><h2>Method 1 · Weighted</h2><p>Existing weighted score and Top 20% rules. Extra participation can offset another shortfall. Incomplete weighted scores remain flagged.</p></section><section class="panel"><h2>Method 2 · Targets</h2><p><strong>R3:</strong> meets all four targets.<br><strong>R2:</strong> meets both growth targets (level and might) and at least one participation target (donations or Duel).<br><strong>R1:</strong> everyone else whose result can be determined.</p><p>Weights and extra credit do not affect this method. Missing evidence stays incomplete when it could change the suggested rank.</p></section></div>
+ <p class="note">Both methods preserve Leadership, verified New Member → R2, and inactivity → Expel exceptions. Member details retain actual observation dates and limitations.</p>
+ <section class="panel members"><div class="member-controls ranking-controls"><label>Search members<input id="ranking-search" type="search" placeholder="Find a player"></label><label>Current rank<select id="ranking-rank"><option value="">All ranks</option><option>R5</option><option>R4</option><option>R3</option><option>R2</option><option>R1</option></select></label><label class="check"><input id="ranking-differences" type="checkbox"> Differences only</label></div>
+ <div id="ranking-count" class="tablefoot" role="status"></div><div class="table-wrap"><table><thead><tr><th>Player</th><th>Current rank</th><th>Method 1 <small>Weighted recommendation</small></th><th>Method 2 <small>Target recommendation</small></th><th>Duel</th><th>Donations</th><th>Might growth</th><th>Level growth</th></tr></thead><tbody id="ranking-rows"></tbody></table></div></section>
+ </section>
  <section id="tab-criteria" hidden>
  <div class="sectionintro"><h2>Targets (proposed)</h2><p>These are suggestions for leadership discussion, not final alliance policy. Each explanation sits with its settings. Changing a setting updates the report; it does not assign ranks.</p><button id="example" class="quiet">Try example targets</button></div>
  <div class="criteria-layout"><form id="criteria-form">
@@ -124,6 +133,17 @@
   const trend=knownDuel.length>=2&&knownDuel[0].duel>0?(knownDuel.at(-1).duel/knownDuel[0].duel-1)*100:null;
   return {provisional,omitted,effectiveWeights,availableWeight,growthDetails,person,now,prior,elapsed,growth,rate,levelChange,timingLimited,cats,complete,passed,score,rule,weighted,trend,shortHistory:person.history.filter(h=>h.date<=date).length<2};
  }
+ // Resolve unknown factors both ways; only return a rank when every outcome agrees.
+ function targetRank(row){
+  const unknown=row.cats.filter(c=>!['meets','below'].includes(c.status));
+  const ranks=new Set();
+  for(let mask=0;mask<2**unknown.length;mask++){
+   const met=Object.fromEntries(row.cats.map(c=>[c.key,c.status==='meets']));
+   unknown.forEach((c,i)=>met[c.key]=!!(mask&(1<<i)));
+   ranks.add(met.level&&met.might?(met.donation&&met.duel?'R3':met.donation||met.duel?'R2':'R1'):'R1');
+  }
+  return {rank:ranks.size===1?[...ranks][0]:null,possibleRanks:[...ranks].sort(),missing:unknown.map(c=>c.label)};
+ }
  function topPercent(rows,percent=20){
   const pool=rows.filter(r=>['R1','R2','R3'].includes(r.now.rank)&&numeric(r.score)).sort((a,b)=>b.score-a.score||a.person.name.localeCompare(b.person.name)||a.person.id.localeCompare(b.person.id));
   const count=Math.ceil(pool.length*percent/100),places=pool.slice(0,count),selected=places.filter(r=>r.weighted==='meets');
@@ -136,7 +156,7 @@
   return 'Leadership contribution - on target';
  }
  function shortlist(rows,c){return topPercent(rows,Number(c.r3Percent)||20)}
- const api={weightSummary,numeric,latest,membershipAt,previous,evaluate,shortlist,topPercent,leadershipLabel};root.ReviewEngine=api;
+ const api={weightSummary,numeric,latest,membershipAt,previous,evaluate,targetRank,shortlist,topPercent,leadershipLabel};root.ReviewEngine=api;
  if(typeof module!=='undefined')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);
 </script><script>(()=>{
@@ -165,7 +185,7 @@
  const assessment=r=>r.rule==='meets'?'Meets weighted baseline':r.rule==='below'?'Below draft baseline':'Assessment incomplete';
  const catMeta=cat=>cat.status==='unset'?'Target not set':cat.status==='missing'?'Missing evidence':cat.status==='meets'?'Meets target':'Below target';
  function pill(status,label){return `<span class="pill ${esc(status)}">${esc(label)}</span>`}
- function showTab(tab){active=tab;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));for(const name of ['report','compare','criteria','sources'])$('tab-'+name).hidden=tab!==name}
+ function showTab(tab){active=tab;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));for(const name of ['report','compare','ranking','criteria','sources'])$('tab-'+name).hidden=tab!==name}
  const increases=n=>fmt(n)+' '+(Number(n)===1?'increase':'increases');
  const million=v=>fmt(Number(v)/1e6,4)+'M';
  function duelExplanation(target,base,phase){
@@ -203,7 +223,7 @@
   }).join(''):'<tr><td colspan="8" class="empty">No members match these filters.</td></tr>';
   $('count').innerHTML=`Showing ${filtered.length} of ${all.length} members. `+(group==='top20'?`Top 20%: up to ${top20.count} places from ${top20.denominator} scored R1–R3 members, rounded up. R4/R5 excluded. Ties use player name then ID. Other filters narrow this fixed group. ${top20.excluded?'<strong class="filter-warning">'+top20.excluded+' below-baseline player(s) excluded; places are not backfilled.</strong> ':''}`:'')+'Player names open the supporting evidence. Asterisk (*) = provisional score based on available factors. Historical might comparisons also retain the soldier-loss timing limitation.';
 
-  renderComparison(all);if(opened)renderPlayer(opened,false);
+  renderComparison(all);renderRanking(all);if(opened)renderPlayer(opened,false);
  }
  function renderComparison(all){
   const weights=[Number(criteria.wDuel)||0,Number(criteria.wDonation)||0,Number(criteria.wMight)||0,Number(criteria.wLevel)||0],total=weights.reduce((a,b)=>a+b,0);
@@ -223,6 +243,25 @@
   if(r.now.inactiveDays>14)return ['expel','×','Expel'];
   if(isNewMember(r))return r.now.rank==='R1'?['promote','↑','Promote']:r.now.rank==='R3'?['demote','↓','Demote']:['maintain','→','Maintain'];
   return action;
+ }
+ function methodResult(r,top,method){
+  if(r.now.inactiveDays>14)return {key:'expel',label:'× Expel',reason:'More than 14 recorded inactive days'};
+  if(['R4','R5'].includes(r.now.rank))return {key:'leadership',label:'Leadership',reason:'Current leadership rank retained'};
+  if(isNewMember(r))return {key:'R2',label:'R2 · New Member',reason:'Verified join within the last 14 days'};
+  if(method===2){const t=E.targetRank(r);return t.rank?{key:t.rank,label:t.rank,reason:t.rank==='R3'?'All four targets met':t.rank==='R2'?'Both growth targets and one participation target met':'Target requirements for R2/R3 not met'}:{key:'review',label:'? Incomplete Data',reason:'Missing evidence could change the rank: '+t.missing.join(', ')};}
+  const a=rankAction(r,top);
+  if(a[0]==='review')return {key:'review',label:'? Incomplete Data',reason:'Weighted assessment has missing factors'};
+  const n=Number(r.now.rank.slice(1))+(a[0]==='promote'?1:a[0]==='demote'?-1:0),rank='R'+n;
+  return {key:rank,label:rank,reason:a[2]+' under the weighted recommendation'};
+ }
+ function renderRanking(all){
+  const top=E.topPercent(all,20),query=$('ranking-search').value.trim().toLocaleLowerCase(),rank=$('ranking-rank').value;
+  const comparisons=all.map(r=>({r,a:methodResult(r,top,1),b:methodResult(r,top,2)}));
+  const different=x=>x.a.key!==x.b.key;
+  const filtered=comparisons.filter(x=>(!query||x.r.person.name.toLocaleLowerCase().includes(query))&&(!rank||x.r.now.rank===rank)&&(!$('ranking-differences').checked||different(x))).sort((a,b)=>Number(different(b))-Number(different(a))||a.r.person.name.localeCompare(b.r.person.name));
+  $('ranking-count').textContent=`Showing ${filtered.length} of ${all.length} members · ${comparisons.filter(different).length} different recommendations overall. Differences appear first; player names open the evidence. Targets update both methods; weights affect Method 1 only.`;
+  const cell=x=>`<strong>${esc(x.label)}</strong><span class="meta">${esc(x.reason)}</span>`;
+  $('ranking-rows').innerHTML=filtered.map(({r,a,b})=>`<tr class="${a.key!==b.key?'method-difference':''}"><td><button class="player-button" data-player="${esc(r.person.id)}">${esc(r.person.name)}</button></td><td>${esc(r.now.rank)}</td><td>${cell(a)}</td><td>${cell(b)}</td>${r.cats.map(c=>`<td>${pill(c.status,catMeta(c))}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="8" class="empty">No members match these comparison filters.</td></tr>';
  }
  function chart(p,key,label,target){
   const points=new Map();
@@ -288,6 +327,7 @@
  document.querySelectorAll('[data-open-criteria]').forEach(b=>b.addEventListener('click',()=>showTab('criteria')));
  document.addEventListener('click',e=>{const b=e.target.closest('[data-player]');if(b)renderPlayer(b.dataset.player)});
  for(const id of ['search','rank','recommendation','group','sort'])$(id).addEventListener('input',render);
+ for(const id of ['ranking-search','ranking-rank','ranking-differences'])$(id).addEventListener('input',()=>renderRanking(rows()));
  $('snapshot').addEventListener('change',()=>{selected=$('snapshot').value;opened=null;if($('player').open)$('player').close();render()});
  form.addEventListener('input',save);$('weight-controls').addEventListener('input',save);
  $('reset-weights').addEventListener('click',()=>{for(const k of ['wDuel','wDonation','wMight','wLevel','scoreCap'])form.elements[k].value=defaults[k];save()});form.addEventListener('submit',e=>e.preventDefault());
