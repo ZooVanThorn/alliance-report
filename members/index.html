@@ -37,9 +37,11 @@ main,header div{padding:14px}.line,.tools{display:grid;grid-template-columns:min
 #roster td.chosen{background:#edf8f6}.name{width:100%}.name:after{float:right}
 dialog{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0}.detail,.head{padding:14px}.metrics{display:grid;grid-template-columns:1fr 1fr}.head h2{font-size:20px}
 }
+#roster .former td{background:#f0f4f7;color:#50677a;text-align:left}
+#roster .former td:last-child{grid-column:1/-1}
 </style></head>
 <body><header><div><b>ZOO</b><span>Member statistics</span></div></header>
-<main><div class="line"><div><h1>Compare players</h1><p>Choose a name to see that player’s history.</p></div><label>Report date<select id="week"></select></label></div>
+<main><div class="line"><div><h1>Compare players</h1><p>Choose a name for history. Search the latest report to find former members too.</p></div><label>Report date<select id="week"></select></label></div>
 <div class="tools"><label class="search">Find players<input type="search" id="search" placeholder="Names separated by commas" autocomplete="off"></label>
 <div class="sort"><label>Sort by<select id="sort"></select></label><button id="direction"></button></div><span class="count" role="status"></span></div>
 <p class="info" id="dates"></p>
@@ -94,12 +96,16 @@ function render(){
   if(x==null||y==null)return Number(x==null)-Number(y==null)||name;
   return sign*(x-y)||name;
  });
- $('.count').textContent=rows.length+' of '+list.length;
- $('#empty').hidden=!!rows.length;
- $('#roster tbody').innerHTML=rows.map(p=>'<tr><td><button class="name" data-id="'+p.i+'">'+escapeText(p.name)+'</button></td>'+p.row.slice(1).map((v,i)=>'<td class="'+(order.col===i+1?'chosen':'')+'" data-label="'+labels[i+1]+'">'+fmt(v?.[0])+'</td>').join('')+'</tr>').join('');
+ const former=week.value===latest&&terms.length?players.flatMap(([name,history],i)=>
+  !history.some(r=>r[0]===latest)&&terms.some(t=>name.toLowerCase().includes(t))?
+   ['<tr class="former"><td><button class="name" data-id="'+i+'">'+escapeText(name)+'</button></td><td colspan="4">Former member · View history</td></tr>']:[]
+ ):[];
+ $('.count').textContent=rows.length+' of '+list.length+(former.length?' + '+former.length+' former':'');
+ $('#empty').hidden=!!(rows.length||former.length);
+ $('#roster tbody').innerHTML=rows.map(p=>'<tr><td><button class="name" data-id="'+p.i+'">'+escapeText(p.name)+'</button></td>'+p.row.slice(1).map((v,i)=>'<td class="'+(order.col===i+1?'chosen':'')+'" data-label="'+labels[i+1]+'">'+fmt(v?.[0])+'</td>').join('')+'</tr>').join('')+former.join('');
 }
 function historyView(){
- const [name,rows]=players[player];$('#person').textContent=name;
+ const [name,rows]=players[player];$('#person').textContent=name;$('.head small').textContent=week.value===latest&&!rows.some(r=>r[0]===latest)?'Former member · History':'Player history';
  const readings=new Map();
  for(const row of rows){const v=row[metric];if(v)readings.set(v[1],v[0])}
  const points=[...readings].sort((a,b)=>a[0].localeCompare(b[0]));
