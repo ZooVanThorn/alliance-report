@@ -30,6 +30,13 @@
 
 .ranking-controls{padding-top:20px;align-items:end}.ranking-controls>label:not(.check){display:grid;gap:5px;font-size:.85rem;font-weight:600}.ranking-controls .check{margin-bottom:9px}.method-difference{background:#f0f6fc}.method-explanations{margin-bottom:0}.tabs{flex-wrap:wrap;row-gap:12px}#tab-ranking .table-wrap td{min-width:110px}#tab-ranking .table-wrap td:nth-child(3),#tab-ranking .table-wrap td:nth-child(4){min-width:185px}
 .tuning{margin:16px 0}.tuning summary{cursor:pointer;font-weight:650;color:#194e7c;padding:12px 16px;background:#edf4fa;border-radius:8px}.tuning[open] summary{margin-bottom:14px}.tabs{flex-wrap:wrap}
+
+.level-minimums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:14px;margin:16px 0}
+.level-minimums label{display:grid;gap:6px;align-content:end}
+.growth-key{margin-top:18px;padding:16px;background:#eff5fa;border-radius:10px;color:#244562}
+.growth-key h3,.growth-key p{margin:0 0 8px}
+.growth-key ul{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0;padding:0;font-size:14px}
+.growth-key li{white-space:nowrap}
 </style></head>
 <body>
 <header class="topbar"><a class="brand" href="#"><span class="brandmark">Z</span><span>[ZOO] <strong>Leadership</strong></span></a><span class="local-label">Public review · proposed targets</span><button id="print" class="quiet">Print briefing</button></header>
@@ -44,7 +51,15 @@
  <div class="criteria-layout"><form id="criteria-form">
  <section class="panel expectation-card"><h2>Duel minimums (proposed)</h2><p>Choose a target for each current level band. Each default equals six days at the listed reward phase. Only the weekly total counts.</p><div id="duel-bands"></div></section>
  <section class="panel expectation-card"><h2>Donation expectation (proposed)</h2><p>At 50 points per donation, 25,000 donation points represents 500 donations per week (or about 71/day). This proposed expectation is based on resource donations without spending diamonds and calls for regular participation throughout the week.</p><label>Weekly donation target · all levels<select name="donation"><option value="15000">15,000</option><option value="20000">20,000</option><option value="25000" selected>25,000 · proposed default</option><option value="30000">30,000</option><option value="35000">35,000</option></select><span id="donation-meaning" class="help"></span></label></section>
- <section class="panel expectation-card"><h2>Growth expectations (proposed)</h2><h3>Level progression</h3><p>At levels 18–24, gains of +1, +2 and +3 or more earn Satisfactory, Strong and Exceptional respectively when the selected minimum is met. These distinctions carry equal credit. Each list keeps that group’s review period and labels the proposed default.</p><div class="formgrid"><label>Below level 18<select name="levelLow"><option value="1" selected>1 in last week — proposed default</option><option value="2">2 in last week</option><option value="3">3 in last week</option></select></label><label>Levels 18–21<select name="levelMid"><option value="1" selected>1 in last four weeks — proposed default</option><option value="2">2 in last four weeks</option><option value="3">3 in last four weeks</option><option value="4">4 in last four weeks</option></select></label><label>Levels 22–24<select name="levelUpper"><option value="1" selected>1 in last four weeks — proposed default</option><option value="2">2 in last four weeks</option><option value="3">3+ in last four weeks</option></select></label><label>Level 25+<select name="levelHigh"><option value="1" selected>1 in last four weeks — proposed default</option><option value="2">2+ in last four weeks</option></select></label></div><p>Assess the full window, not individual upgrade deadlines. Insufficient history is not a failure. The current level at each weekly assessment selects the applicable group. A target already reached can earn full credit before the window ends. For the four-week target, 26–29 observed days count as a complete window.</p><h3>Might monitor · all levels</h3><p>Choose a reference for the two-week change. A low or missing value never reduces a rank or makes a recommendation incomplete.</p><label>Two-week reference<select name="mightGrowth"><option value="2.4">2.4% over two weeks</option><option value="2.55">2.55% over two weeks</option><option value="2.7">2.7% over two weeks</option><option value="2.85">2.85% over two weeks</option><option value="3" selected>3% over two weeks — proposed default</option><option value="3.15">3.15% over two weeks</option><option value="3.3">3.3% over two weeks</option><option value="3.45">3.45% over two weeks</option><option value="3.6">3.6% over two weeks</option><option value="4">4% over two weeks</option><option value="5">5% over two weeks</option><option value="7.5">7.5% over two weeks</option><option value="10">10% over two weeks</option></select><span class="help">Around the 3% default, options vary by 5% steps up to ±20%. Higher comparisons of 4%, 5%, 7.5% and 10% are also available.</span></label><p class="help">Historical might includes post-battle values before November 28 and pre-battle values from November 28 onward. Soldier losses and this timing change can distort growth. An observed 13–14-day change is required.</p></section>
+ <section class="panel expectation-card"><h2>Level progression</h2>
+<p>Choose the minimum gain for each member’s current level. Meeting it earns one target toward rank.</p>
+<div class="level-minimums"><label>Below 18 · 1 week<select name="levelLow"><option value="1">+1 (default)</option><option value="2">+2</option><option value="3">+3</option></select></label><label>Levels 18–24 · 4 weeks<select name="levelMid"><option value="1">+1 (default)</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option></select></label><label>Level 25+ · 4 weeks<select name="levelHigh"><option value="1">+1 (default)</option><option value="2">+2</option></select></label></div>
+<p class="help">Allow 7–8 days for a week and 26–29 days for four weeks. Members earn credit as soon as they meet the minimum. Otherwise, shorter histories stay pending.</p>
+<p class="help">Level 25+ has its own minimum because prerequisite buildings can each take two weeks.</p>
+<div class="growth-key"><h3>Recognition only · Levels 18–24</h3>
+<p>Once the minimum is met, these labels describe progress. They give no extra rank credit.</p>
+<ul><li><b>+1</b> Satisfactory</li><li><b>+2</b> Strong</li><li><b>+3 or more</b> Exceptional</li></ul></div>
+</section><section class="panel expectation-card"><h2>Might monitor</h2><p>Choose a reference for the two-week change. A low or missing value never reduces a rank or makes a recommendation incomplete.</p><label>Two-week reference<select name="mightGrowth"><option value="2.4">2.4% over two weeks</option><option value="2.55">2.55% over two weeks</option><option value="2.7">2.7% over two weeks</option><option value="2.85">2.85% over two weeks</option><option value="3" selected>3% over two weeks — proposed default</option><option value="3.15">3.15% over two weeks</option><option value="3.3">3.3% over two weeks</option><option value="3.45">3.45% over two weeks</option><option value="3.6">3.6% over two weeks</option><option value="4">4% over two weeks</option><option value="5">5% over two weeks</option><option value="7.5">7.5% over two weeks</option><option value="10">10% over two weeks</option></select><span class="help">Around the 3% default, options vary by 5% steps up to ±20%. Higher comparisons of 4%, 5%, 7.5% and 10% are also available.</span></label><p class="help">Historical might includes post-battle values before November 28 and pre-battle values from November 28 onward. Soldier losses and this timing change can distort growth. An observed 13–14-day change is required.</p></section>
  <div class="formactions"><button type="button" id="reset" class="quiet">Restore default settings</button><span id="settings-status" role="status">Target settings are saved only in this browser.</span></div>
  </form><aside><section class="panel"><h2>Active targets</h2><div id="active-targets"></div><p>Restore defaults to undo your changes. No in-game ranks are changed.</p></section></aside></div></section>
  <section id="tab-sources" hidden><div class="sectionintro"><h2>Sources</h2><p>Data provenance and capture details for the report.</p></div><section class="panel"><h2>Data and sources</h2><div id="sources"></div><p>Original workbook history is retained. This report reads a prepared snapshot; it does not edit Excel or refresh the game.</p><button id="export" class="quiet">Export briefing data</button></section></section>
@@ -73,7 +88,7 @@
   return values.sort((a,b)=>metricDate(a,'might').localeCompare(metricDate(b,'might')))[0]||null;
  }
  function levelProgress(person,date,now,c){
-  const days=now.level<18?7:28,key=now.level<18?'levelLow':now.level<=21?'levelMid':now.level<=24?'levelUpper':'levelHigh';
+  const days=now.level<18?7:28,key=now.level<18?'levelLow':now.level<=24?'levelMid':'levelHigh';
   const target=Number(c[key]??1);
   const start=new Date(Date.parse(date)-(days===7?8:29)*86400000).toISOString().slice(0,10);
   const history=person.history.filter(h=>metricDate(h,'level')>=start&&metricDate(h,'level')<=date&&numeric(h.level)).sort((a,b)=>metricDate(a,'level').localeCompare(metricDate(b,'level')));
@@ -130,18 +145,27 @@
  const short=v=>!E.numeric(v)?'Not captured':Math.abs(v)>=1e6?(v/1e6).toFixed(2)+'M':fmt(v);
  const pct=v=>E.numeric(v)?(v>0?'+':'')+v.toFixed(1)+'%':'Insufficient history';
  const dateLabel=date=>new Date(date+'T12:00:00').toLocaleDateString('en-CA',{day:'numeric',month:'short'});
- const defaults={...Object.fromEntries(E.duelBands.map(b=>[b.key,b.weekly])),donation:25000,mightGrowth:3,levelLow:1,levelMid:1,levelUpper:1,levelHigh:1};
+ const defaults={...Object.fromEntries(E.duelBands.map(b=>[b.key,b.weekly])),donation:25000,mightGrowth:3,levelLow:1,levelMid:1,levelHigh:1};
  let criteria={...defaults},active='thresholds',selected=D.defaultSnapshot||'2026-11-28',opened=null;
  try{
-  const current=localStorage.getItem('zoo-draft-criteria-v9');
+  const merged=localStorage.getItem('zoo-draft-criteria-v10');
+  const current=merged||localStorage.getItem('zoo-draft-criteria-v9');
   const saved=current||localStorage.getItem('zoo-draft-criteria-v8')||localStorage.getItem('zoo-draft-criteria-v7');
   const prior=localStorage.getItem('zoo-draft-criteria-v6');
   const stored=JSON.parse(saved||prior||localStorage.getItem('zoo-draft-criteria-v5')||localStorage.getItem('zoo-draft-criteria-v4')||'null');
-  if(stored)for(const k of Object.keys(defaults))if(k in stored&&(current||!['levelMid','levelUpper'].includes(k)||Number(stored[k])!==2)&&(saved||prior||k!=='levelLow'))criteria[k]=stored[k];
+  if(stored){
+   for(const k of Object.keys(defaults))if(k in stored&&(saved||prior||k!=='levelLow'))criteria[k]=stored[k];
+   if(!merged){
+    const old=v=>!current&&Number(v)===2?1:Number(v??1);
+    const mid=old(stored.levelMid),upper=old(stored.levelUpper);
+    criteria.levelMid=mid===upper?mid:1;
+    if(mid!==upper)$('settings-status').textContent='Your previous minimums differed. Levels 18–24 now share the default of +1.';
+   }
+  }
  }catch{}
  if(![15000,20000,25000,30000,35000].includes(Number(criteria.donation)))criteria.donation=defaults.donation;
  if(![2.4,2.55,2.7,2.85,3,3.15,3.3,3.45,3.6,4,5,7.5,10].includes(Number(criteria.mightGrowth)))criteria.mightGrowth=3;
- for(const k of ['levelLow','levelMid','levelUpper','levelHigh'])if(!(k==='levelLow'?[1,2,3]:k==='levelMid'?[1,2,3,4]:k==='levelUpper'?[1,2,3]:[1,2]).includes(Number(criteria[k])))criteria[k]=defaults[k];
+ for(const k of ['levelLow','levelMid','levelHigh'])if(!(k==='levelLow'?[1,2,3]:k==='levelMid'?[1,2,3,4]:[1,2]).includes(Number(criteria[k])))criteria[k]=defaults[k];
  for(const k of E.duelBands.map(b=>b.key))if(!Array.from({length:9},(_,i)=>defaults[k]*(80+i*5)/100).includes(Number(criteria[k])))criteria[k]=defaults[k];
  $('duel-bands').innerHTML=E.duelBands.map(({label,phase,key,weekly})=>{
   const options=weekly===null?'<option value="">Awaiting phase points</option>':Array.from({length:9},(_,i)=>{
@@ -174,7 +198,7 @@
  }
  function coverage(){
   const date=new Date(selected+'T12:00:00').toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'});
-  const levels=Number(criteria.levelMid)===Number(criteria.levelUpper)?`${increases(criteria.levelMid)} in the last four weeks at levels 18–24`:`${increases(criteria.levelMid)} in the last four weeks at levels 18–21; ${increases(criteria.levelUpper)} in the last four weeks at levels 22–24`;
+  const levels=`${increases(criteria.levelMid)} in the last four weeks at levels 18–24`;
   $('active-targets').innerHTML=`<p><b>Weekly Duel</b></p><ul>${E.duelBands.map(({label,phase,key,weekly})=>`<li>${label} · ${weekly===null?'Phase '+phase+' points pending':duelExplanation(criteria[key],weekly,phase)}</li>`).join('')}</ul><p><b>Donations</b> · ${fmt(criteria.donation)} per week</p><p><b>Might monitor</b> · ${criteria.mightGrowth}% reference over 13–14 days, excluded from ranks</p><p><b>Level</b> · ${increases(criteria.levelLow)} in 7–8 days below 18, ${levels}, and ${increases(criteria.levelHigh)} in four weeks at level 25+. Four weeks accepts 26–29 days.</p>`;
   $('coverage').innerHTML=`<strong>Assessment data:</strong> dated ${esc(date)}.${selected==='2026-12-21'?'<p><strong>December 21 report</strong> · 96 members. December 18 pre-battle might covers 95 players. December 19 Weekly Duel has 93 recorded results and three unknowns. December 20 levels and ranks cover all 96 members. Weekly donations at 18:56 Vancouver include 95 recorded entries and one absence assessed as zero for this week only.</p>':selected==='2026-12-14'?'<p><strong>December 14 report</strong> · 97 members. Levels and ranks observed December 13 at 18:58 Vancouver. Weekly donations at 18:57 include 93 entries and four eligible absences assessed as zero. Friday might was recorded just after reset before fighting on December 11. Weekly Duel was captured on December 12. Two recent joins have neither Friday might nor a Duel entry.</p><p><strong>Level progress</strong> · November 14 to December 13 spans 29 days, within the 26–29 days accepted for levels 18 and above. With a shorter history, level progress stays pending unless the player has already reached the target.</p>':selected==='2026-12-07'?'<p><strong>Current collection:</strong> 95 members fully captured. Levels and ranks observed December 6 at 18:55; Weekly donations at 18:56, before reset: 91 entries plus four eligible assessed zeros. Contributions in the remaining minutes are not represented. Might retains Friday December 4 observations; Duel retains December 5 results. The December 7 snapshot is a reporting association, not a new observation date.</p>':selected==='2026-12-05'?'<p class="filter-warning"><strong>Test as final:</strong> 94 reconciled members; 92 Duel scores; 90 weekly donation entries. Donations are interim December 5 totals, to be replaced after December 6. Level and pre-raid might were captured December 4, except michu1985’s level 24 supplied December 5. A fresh December 5 Members-page count remains pending. Missing values are not zero.</p>':selected==='2026-12-04'?'<p><strong>Pre-raid capture:</strong> 95 members with exact might values; level, rank and offline observations from December 4. Duel and donations were captured separately on December 5.</p>':''}<h2>Active targets</h2>${$('active-targets').innerHTML}`;
  }
@@ -301,7 +325,7 @@
  }
  function save(){
   for(const k of Object.keys(defaults)){const v=form.elements[k].value;criteria[k]=v===''?'':Math.max(0,Number(v))}
-  try{localStorage.setItem('zoo-draft-criteria-v9',JSON.stringify(criteria));$('settings-status').textContent='Target settings saved in this browser only.'}catch{$('settings-status').textContent='Draft active for this visit; browser storage unavailable.'}
+  try{localStorage.setItem('zoo-draft-criteria-v10',JSON.stringify(criteria));$('settings-status').textContent='Target settings saved in this browser only.'}catch{$('settings-status').textContent='Draft active for this visit; browser storage unavailable.'}
   render();
  }
  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
