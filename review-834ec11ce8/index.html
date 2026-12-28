@@ -37,6 +37,8 @@
 .growth-key h3,.growth-key p{margin:0 0 8px}
 .growth-key ul{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0;padding:0;font-size:14px}
 .growth-key li{white-space:nowrap}
+
+.members .rank-changes{display:flex;align-items:center;gap:9px;min-height:40px;margin:0 20px 8px;width:fit-content;cursor:pointer}.rank-changes input{width:18px;height:18px;accent-color:var(--blue);cursor:pointer}@media print{.members .rank-changes{display:none}}
 </style></head>
 <body>
 <header class="topbar"><a class="brand" href="#"><span class="brandmark">Z</span><span>[ZOO] <strong>Leadership</strong></span></a><span class="local-label">Public review · proposed targets</span><button id="print" class="quiet">Print briefing</button></header>
@@ -44,7 +46,7 @@
  <div class="pagehead"><div><div class="eyebrow">ALLIANCE PERFORMANCE</div><h1>Leadership review</h1><p>Review each member’s proposed rank and the three targets behind it.</p></div><label class="period">Reporting snapshot<select id="snapshot"></select></label></div>
  <details class="tuning"><summary>Assessment criteria and collection dates</summary><div id="coverage" class="coverage" role="status"></div></details>
  <nav class="tabs" aria-label="Report views"><button data-tab="thresholds" class="active">Rank recommendations</button><button data-tab="criteria">Targets</button><button data-tab="sources">Sources</button></nav>
-<section id="tab-thresholds"><div id="stats" class="stats"></div><section class="panel"><h2>How ranks are proposed</h2><p>Each member can meet three targets — weekly Duel, weekly donations and level growth. Might is tracked separately and has no effect on rank.</p><p><strong>R3</strong> · All three targets met<br><strong>R2</strong> · Any two targets met<br><strong>R1</strong> · Zero or one target met</p><p>At levels 18–24, the default four-week minimum is +1 (Satisfactory). A gain of +2 is Strong and +3 or more is Exceptional. Each counts as one target.</p><p>More than 14 days inactive triggers an Expel recommendation. Otherwise leaders retain their rank and verified new members receive R2 for their first 14 days. Missing evidence stays incomplete when it could change the suggested rank.</p></section><section class="panel members"><div class="member-controls ranking-controls"><label>Search members<input id="threshold-search" type="search" placeholder="Current or former player"></label><label>Current rank<select id="threshold-rank"><option value="">All ranks</option><option>R5</option><option>R4</option><option>R3</option><option>R2</option><option>R1</option></select></label><label>Proposed rank<select id="threshold-result"><option value="">All proposals</option><option>R3</option><option>R2</option><option>R1</option><option value="review">Incomplete Data</option><option value="leadership">Leadership</option><option value="expel">Expel</option></select></label><label>Poll points<select id="poll-filter"><option value="">All scores</option><option value="0">0 points</option><option value="1">1 point</option><option value="2">2 points</option><option value="full">0 points · eligible for both</option></select></label></div><p id="poll-note" class="help" style="margin:0 20px 12px"></p>
+<section id="tab-thresholds"><div id="stats" class="stats"></div><section class="panel"><h2>How ranks are proposed</h2><p>Each member can meet three targets — weekly Duel, weekly donations and level growth. Might is tracked separately and has no effect on rank.</p><p><strong>R3</strong> · All three targets met<br><strong>R2</strong> · Any two targets met<br><strong>R1</strong> · Zero or one target met</p><p>At levels 18–24, the default four-week minimum is +1 (Satisfactory). A gain of +2 is Strong and +3 or more is Exceptional. Each counts as one target.</p><p>More than 14 days inactive triggers an Expel recommendation. Otherwise leaders retain their rank and verified new members receive R2 for their first 14 days. Missing evidence stays incomplete when it could change the suggested rank.</p></section><section class="panel members"><div class="member-controls ranking-controls"><label>Search members<input id="threshold-search" type="search" placeholder="Current or former player"></label><label>Current rank<select id="threshold-rank"><option value="">All ranks</option><option>R5</option><option>R4</option><option>R3</option><option>R2</option><option>R1</option></select></label><label>Proposed rank<select id="threshold-result"><option value="">All proposals</option><option>R3</option><option>R2</option><option>R1</option><option value="review">Incomplete Data</option><option value="leadership">Leadership</option><option value="expel">Expel</option></select></label><label>Poll points<select id="poll-filter"><option value="">All scores</option><option value="0">0 points</option><option value="1">1 point</option><option value="2">2 points</option><option value="full">0 points · eligible for both</option></select></label></div><label class="check rank-changes"><input type="checkbox" id="rank-changes">Rank changes only</label><p id="poll-note" class="help" style="margin:0 20px 12px"></p>
 <div id="threshold-count" class="tablefoot" role="status"></div><div class="table-wrap"><table><thead><tr><th>Player</th><th>Current rank</th><th>Proposed rank</th><th>Targets met</th><th>Poll points</th><th>Duel</th><th>Donations</th><th>Level growth</th><th>Might monitor</th></tr></thead><tbody id="threshold-rows"></tbody></table></div></section></section>
  <section id="tab-criteria" hidden>
  <div class="sectionintro"><h2>Targets (proposed)</h2><p>Leadership selected the target-based method. The thresholds below are still proposals. Changes update recommendations immediately in this browser only.</p><button id="example" class="quiet">Try example targets</button></div>
@@ -244,16 +246,18 @@
   const cell=x=>`<strong>${esc(x.label)}</strong><span class="meta">${esc(x.reason)}</span>`;
   const search=$('threshold-search').value.trim().toLocaleLowerCase();
   const current=$('threshold-rank').value,result=$('threshold-result').value;
+  const changesOnly=$('rank-changes').checked;
   const met=r=>r.cats.filter(c=>c.status==='meets').length;
   const matches=proposals.filter(({r,b})=>
    (!points||(points==='full'?r.now.pollPoints===0&&r.now.pollEligible===2:r.now.pollPoints===Number(points)))&&
-   (!current||r.now.rank===current)&&(!result||b.key===result)&&r.person.name.toLocaleLowerCase().includes(search)
+   (!current||r.now.rank===current)&&(!result||b.key===result)&&
+   (!changesOnly||(['R1','R2','R3'].includes(b.key)&&b.key!==r.now.rank))&&r.person.name.toLocaleLowerCase().includes(search)
   ).sort((x,y)=>met(y.r)-met(x.r)||x.r.person.name.localeCompare(y.r.person.name));
   $('threshold-count').textContent=`Showing ${matches.length} of ${all.length} members · Select a player to review the evidence. Unresolved targets remain open.`;
   $('threshold-rows').innerHTML=matches.map(({r,b})=>{
    const pending=r.cats.filter(c=>['missing','unset'].includes(c.status)).length;
    return `<tr><td><button class="player-button" data-player="${esc(r.person.id)}">${esc(r.person.name)}</button><span class="meta">Lvl ${esc(r.now.level??'?')}</span></td><td>${esc(r.now.rank)}</td><td>${cell(b)}</td><td><strong>${met(r)} / 3</strong>${pending?'<span class="meta">'+pending+' unresolved</span>':''}</td><td>${pollScore(r.now)}</td>${r.cats.map(c=>`<td>${pill(c.status,catMeta(c))}</td>`).join('')}<td>${monitor(r)}</td></tr>`;
-  }).join('')+(points?'':formerResults(search))||'<tr><td colspan="9" class="empty">No matching members.</td></tr>';
+  }).join('')+(points||changesOnly?'':formerResults(search))||'<tr><td colspan="9" class="empty">No matching members.</td></tr>';
  }
  function chart(p,key,label,target){
   const points=new Map();
@@ -331,7 +335,7 @@
  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
  document.querySelectorAll('[data-open-criteria]').forEach(b=>b.addEventListener('click',()=>showTab('criteria')));
  document.addEventListener('click',e=>{const b=e.target.closest('[data-player]');if(b)renderPlayer(b.dataset.player)});
- for(const id of ['threshold-search','threshold-rank','threshold-result','poll-filter'])$(id).addEventListener('input',()=>renderRanking(rows()));
+ for(const id of ['threshold-search','threshold-rank','threshold-result','poll-filter','rank-changes'])$(id).addEventListener('input',()=>renderRanking(rows()));
  $('snapshot').addEventListener('change',()=>{selected=$('snapshot').value;opened=null;if($('player').open)$('player').close();render()});
  form.addEventListener('input',save);form.addEventListener('submit',e=>e.preventDefault());
  $('example').addEventListener('click',()=>{const example={duelPhase5:5814000,donation:25000,mightGrowth:5};for(const[k,v]of Object.entries(example))form.elements[k].value=v;save();$('settings-status').textContent='Hypothetical example targets loaded; these are not recommendations or agreed policy.'});
